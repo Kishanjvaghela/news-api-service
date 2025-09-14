@@ -1,8 +1,16 @@
 import GNews from '@gnews-io/gnews-io-js';
-import { NewsResponse, SearchParams } from '../types';
+import { Article, NewsResponse, SearchParams } from '../types';
 import { getCachedOrFetch } from '../utils/cache';
 
 const gnews = new GNews(process.env.GNEWS_API_KEY || '');
+
+const filterArticles = (articles: Article[], titleFilter?: string, authorFilter?: string): Article[] => {
+  return articles.filter(article => {
+    const titleMatch = !titleFilter || article.title?.toLowerCase().includes(titleFilter.toLowerCase());
+    const authorMatch = !authorFilter || article.author?.toLowerCase().includes(authorFilter.toLowerCase());
+    return titleMatch && authorMatch;
+  });
+};
 
 
 export const searchArticles = async (params: SearchParams): Promise<NewsResponse> => {
@@ -14,10 +22,10 @@ export const searchArticles = async (params: SearchParams): Promise<NewsResponse
     return response.articles;
   });
 
-  // const filteredArticles = filterArticles(data, title, author);
+  const filteredArticles = filterArticles(data, title, author);
 
   return {
-    totalArticles: data.length,
-    articles: data
+    totalArticles: filteredArticles.length,
+    articles: filteredArticles
   };
 };

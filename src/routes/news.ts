@@ -12,7 +12,7 @@ router.get('/topHeadlines', async (req: Request, res: Response) => {
 
 router.get('/searchArticles', async (req: Request, res: Response) => {
   try {
-    const { q, lang, country, max, in: searchIn, from, to, sortby } = req.query;
+    const { q, lang, country, max, in: searchIn, from, to, sortby, title, author } = req.query;
 
     if (!q) {
       return res.status(400).json({ error: 'Query parameter "q" is required' });
@@ -26,7 +26,9 @@ router.get('/searchArticles', async (req: Request, res: Response) => {
       in: searchIn as string,
       from: from as string,
       to: to as string,
-      sortby: sortby as 'relevance' | 'date' | 'publish-time' || undefined
+      sortby: sortby as 'relevance' | 'date' | 'publish-time' || undefined,
+      title: title as string, 
+      author: author as string 
     };
 
     const result = await searchArticles(searchParams);
