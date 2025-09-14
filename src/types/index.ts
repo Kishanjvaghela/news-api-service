@@ -16,6 +16,11 @@ export interface NewsResponse {
   articles: Article[];
 }
 
+export type SortBy =
+  | 'relevance'
+  | 'date'
+  | 'publish-time'
+
 export interface SearchParams {
   q: string;
   lang?: string;
@@ -24,7 +29,27 @@ export interface SearchParams {
   in?: string;
   from?: string;
   to?: string;
-  sortby?: 'relevance' | 'date' | 'publish-time';
+  sortby?: SortBy;
+  title?: string;
+  author?: string;
+}
+
+export type NewsCategory =
+  | 'general'
+  | 'world'
+  | 'nation'
+  | 'business'
+  | 'technology'
+  | 'entertainment'
+  | 'sports'
+  | 'science'
+  | 'health';
+
+export interface TopHeadlinesParams {
+  lang?: string;
+  country?: string;
+  category?: NewsCategory;
+  max?: number;
   title?: string;
   author?: string;
 }
