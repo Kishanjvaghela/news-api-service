@@ -20,6 +20,8 @@
   "homepage": "https://github.com/Kishanjvaghela/news-api-service#readme",
   "description": "",
   "dependencies": {
+    "@gnews-io/gnews-io-js": "^2.0.2",
+    "dotenv": "^17.2.2",
     "express": "^5.1.0"
   },
   "devDependencies": {
